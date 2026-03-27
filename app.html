@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Enhance Pro - Video Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+    
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-brain"></i> AI Enhance Pro</a>
+            </div>
+            <div class="nav-buttons">
+                <a href="index.html" class="btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main App -->
+    <div class="app-container">
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <h3>Drag & Drop your video here</h3>
+                <p>Supports MP4, MOV, AVI (up to 500MB)</p>
+                <input type="file" id="fileInput" accept="video/*" hidden>
+                <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-folder-open"></i> Select File
+                </button>
+            </div>
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <div class="file-details">
+                    <i class="fas fa-file-video"></i>
+                    <div>
+                        <div class="file-name" id="fileName"></div>
+                        <div class="file-size" id="fileSize"></div>
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="clearFile()">
+                    <i class="fas fa-times"></i> Remove
+                </button>
+            </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section" id="controlsSection" style="display: none;">
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>Resolution</label>
+                    <select id="resolution">
+                        <option value="720p">720p</option>
+                        <option value="1080p" selected>1080p</option>
+                        <option value="4k">4K</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Sharpness</label>
+                    <input type="range" id="sharpness" min="0" max="100" value="50" class="slider">
+                    <span id="sharpnessValue">50%</span>
+                </div>
+                <div class="control-group toggle-group">
+                    <label>Noise Reduction</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="noiseReduction" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="control-group toggle-group">
+                    <label>FPS Boost (60fps)</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="fpsBoost">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="preview-section" id="previewSection" style="display: none;">
+            <div class="preview-header">
+                <h3>Preview</h3>
+                <button class="toggle-btn" id="previewToggle">
+                    <i class="fas fa-exchange-alt"></i> After
+                </button>
+            </div>
+            <div class="preview-container">
+                <video id="previewVideo" controls style="display: none;"></video>
+                <div id="previewPlaceholder" class="preview-placeholder">
+                    <i class="fas fa-video"></i>
+                    <p>Video preview will appear here</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhance Button -->
+        <div class="enhance-section" id="enhanceSection" style="display: none;">
+            <button class="btn-enhance" id="enhanceBtn" onclick="startEnhancing()">
+                <i class="fas fa-sparkles"></i>
+                <span>Enhance Now</span>
+                <div class="glow-effect"></div>
+            </button>
+        </div>
+
+        <!-- Processing Section -->
+        <section class="processing-section" id="processingSection" style="display: none;">
+            <div class="processing-content">
+                <div class="spinner"></div>
+                <h3 id="processingTitle">AI Processing Your Video...</h3>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+                <div class="processing-steps">
+                    <div class="step active">
+                        <i class="fas fa-brain"></i>
+                        <span>AI Analysis</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                        <span>Upscaling</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-magic"></i>
+                        <span>Enhancement</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-download"></i>
+                        <span>Export</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
